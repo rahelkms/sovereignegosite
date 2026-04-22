@@ -7,50 +7,78 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@100;300;400;500;600&display=swap');
         
         :root {
-            --obsidian: #050505;
-            --electric-blue: #2563eb;
-            --gold: #d4af37;
+            --bg-dark: #050505;
+            --accent-blue: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.15);
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--obsidian);
-            color: #ffffff;
+            background-color: var(--bg-dark);
+            color: #f8fafc;
+            overflow-x: hidden;
         }
 
-        .glass-effect {
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* 글래스모피즘 효과 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(37, 99, 235, 0.3);
             background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .text-gradient-blue {
-            background: linear-gradient(135deg, #fff 30%, var(--electric-blue) 100%);
+        /* 텍스트 그라데이션 */
+        .text-gradient-premium {
+            background: linear-gradient(135deg, #fff 20%, var(--accent-blue) 80%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block; /* 그라데이션 렌더링 최적화 */
         }
 
-        /* 배경 글로우 효과 */
-        .hero-glow {
+        /* 배경 그리드 및 글로우 */
+        .grid-bg {
             position: fixed;
-            top: 50%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -2;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: 40%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 80vw;
-            height: 80vh;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(5, 5, 5, 0) 70%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(5, 5, 5, 0) 70%);
             pointer-events: none;
             z-index: -1;
+            filter: blur(80px);
         }
 
-        /* 요소 나타나기 애니메이션 */
+        /* 리빌 애니메이션 */
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .reveal.active {
@@ -58,187 +86,240 @@
             transform: translateY(0);
         }
 
+        /* 버튼 및 입력창 커스텀 */
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .btn-premium:hover::after {
+            opacity: 1;
+        }
+
         input, textarea {
-            background: rgba(255, 255, 255, 0.05) !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
-            transition: border-color 0.3s ease;
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            transition: all 0.3s ease;
         }
 
         input:focus, textarea:focus {
-            border-color: var(--electric-blue) !important;
+            border-color: var(--accent-blue) !important;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.15);
             outline: none;
         }
     </style>
 </head>
-<body class="overflow-x-hidden">
+<body>
 
-    <div class="hero-glow"></div>
+    <div class="grid-bg"></div>
+    <div class="ambient-glow"></div>
 
-    <!-- 내비게이션 바 -->
-    <nav class="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center glass-effect border-b-0">
-        <div class="text-xl font-bold tracking-tighter uppercase">SovereignEgo</div>
-        <a href="#inquiry" class="px-6 py-2 bg-white text-black text-sm font-semibold rounded-full hover:bg-gray-200 transition-all">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-5 flex justify-between items-center glass-panel border-x-0 border-t-0 rounded-none">
+        <div class="text-2xl font-bold tracking-tight brand-font flex items-center gap-2">
+            <i data-lucide="shield" class="w-6 h-6 text-blue-500"></i>
+            Sovereign<span class="text-blue-500">Ego</span>
+        </div>
+        <a href="#inquiry" class="px-7 py-2.5 bg-white text-black text-sm font-bold rounded-full hover:bg-blue-50 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)]">
             Acquisition Inquiry
         </a>
     </nav>
 
-    <!-- 섹션 1: 히어로 영역 -->
-    <section class="min-h-screen flex flex-col items-center justify-center px-6 text-center pt-20">
-        <div class="reveal active">
-            <span class="px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-semibold tracking-widest uppercase mb-8 inline-block">
-                Exclusive Opportunity
-            </span>
-            <h1 class="text-6xl md:text-8xl font-bold tracking-tight mb-8 text-gradient-blue leading-[1.1]">
-                SovereignEgo.com <br>is for sale.
+    <!-- Section 1: Hero -->
+    <section class="min-h-screen flex flex-col items-center justify-center px-6 text-center pt-24">
+        <div class="reveal active max-w-5xl">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-xs font-semibold tracking-widest uppercase mb-10">
+                <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                Strategic Digital Asset for Sale
+            </div>
+            <!-- pb-4 추가 및 leading 조정으로 'g' 잘림 방지 -->
+            <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight mb-8 pb-4 text-gradient-premium leading-tight">
+                SovereignEgo.com
             </h1>
-            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto font-light leading-relaxed mb-12">
-                "The Definitive Domain for the Era of <span class="text-white font-normal">Sovereign AI & Digital Identity.</span>"
+            <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed mb-12">
+                "The Definitive Domain for the Era of <span class="text-white font-medium">Sovereign AI & Digital Identity.</span>"
             </p>
-            <div class="flex flex-col md:flex-row gap-6 justify-center">
-                <a href="#inquiry" class="px-10 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold transition-all transform hover:scale-105">
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="#inquiry" class="px-12 py-5 bg-blue-600 text-white rounded-2xl font-bold transition-all hover:bg-blue-500 hover:scale-[1.02] shadow-[0_10px_30px_rgba(37,99,235,0.3)]">
                     Initiate Inquiry
                 </a>
-                <a href="#value" class="px-10 py-4 glass-effect border border-white/10 rounded-xl font-bold hover:bg-white/5 transition-all">
+                <a href="#value" class="px-12 py-5 glass-panel rounded-2xl font-bold hover:bg-white/5 transition-all flex items-center gap-2">
+                    <i data-lucide="info" class="w-5 h-5 text-slate-400"></i>
                     Asset Overview
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 섹션 2: 가치 제안 -->
+    <!-- Section 2: Value Proposition -->
     <section id="value" class="py-32 px-6 max-w-7xl mx-auto">
         <div class="text-center mb-24 reveal">
-            <h2 class="text-4xl md:text-5xl font-bold mb-6">Strategic Digital Asset</h2>
-            <p class="text-gray-500 text-lg">A once-in-a-generation asset for the architects of the future.</p>
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 brand-font">Market Authority</h2>
+            <p class="text-slate-500 text-lg max-w-2xl mx-auto">A hyper-targeted asset perfectly aligned with the future of human-AI integration.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="glass-effect p-10 rounded-[32px] reveal">
-                <div class="text-blue-500 mb-6"><i data-lucide="cpu" class="w-10 h-10"></i></div>
-                <h3 class="text-2xl font-bold mb-4">The Power of 'Sovereign'</h3>
-                <p class="text-gray-400 leading-relaxed">As data sovereignty becomes the global standard, this keyword defines the shift towards independent, private AI infrastructures.</p>
+            <div class="glass-panel p-10 rounded-[2.5rem] reveal border-t border-t-blue-500/20 group">
+                <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-8 group-hover:scale-110 transition-transform">
+                    <i data-lucide="cpu" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 brand-font">The Power of 'Sovereign'</h3>
+                <p class="text-slate-400 leading-relaxed text-sm md:text-base font-light">
+                    As data sovereignty becomes the global standard, this keyword defines the shift towards independent, private AI infrastructures.
+                </p>
             </div>
-            <div class="glass-effect p-10 rounded-[32px] reveal">
-                <div class="text-blue-500 mb-6"><i data-lucide="user-check" class="w-10 h-10"></i></div>
-                <h3 class="text-2xl font-bold mb-4">The Essence of 'Ego'</h3>
-                <p class="text-gray-400 leading-relaxed">The ultimate symbol for digital twins and personal AI agents. It represents the human core in an artificial world.</p>
+            <div class="glass-panel p-10 rounded-[2.5rem] reveal border-t border-t-white/10 group">
+                <div class="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-white mb-8 group-hover:scale-110 transition-transform">
+                    <i data-lucide="user-check" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 brand-font">The Essence of 'Ego'</h3>
+                <p class="text-slate-400 leading-relaxed text-sm md:text-base font-light">
+                    The ultimate symbol for digital twins and personal AI agents. It represents the human core in an artificial world.
+                </p>
             </div>
-            <div class="glass-effect p-10 rounded-[32px] reveal">
-                <div class="text-blue-500 mb-6"><i data-lucide="award" class="w-10 h-10"></i></div>
-                <h3 class="text-2xl font-bold mb-4">Market Rarity</h3>
-                <p class="text-gray-400 leading-relaxed">A perfect 2-syllable .com combination. Easy to recall, type, and build as a global billion-dollar brand.</p>
+            <div class="glass-panel p-10 rounded-[2.5rem] reveal border-t border-t-blue-500/20 group">
+                <div class="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-8 group-hover:scale-110 transition-transform">
+                    <i data-lucide="award" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 brand-font">Category Winner</h3>
+                <p class="text-slate-400 leading-relaxed text-sm md:text-base font-light">
+                    A perfect 2-syllable .com combination. Easy to recall, type, and build as a global multi-billion dollar brand.
+                </p>
             </div>
         </div>
     </section>
 
-    <!-- 섹션 3: 활용 사례 -->
-    <section class="py-32 bg-white/5">
+    <!-- Section 3: Use Cases -->
+    <section class="py-32 relative">
+        <div class="absolute inset-0 bg-blue-600/5 glass-panel border-x-0 rounded-none -z-10"></div>
         <div class="max-w-7xl mx-auto px-6">
             <div class="flex flex-col md:flex-row justify-between items-end mb-20 reveal">
                 <div class="max-w-2xl">
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Built for Visionaries</h2>
-                    <p class="text-gray-400 text-lg">"Empower the Individual. Secure the Identity. Command the AI."</p>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 brand-font">High-End Architectures</h2>
+                    <p class="text-slate-400 text-lg">"Empower the Individual. Secure the Identity. Command the AI."</p>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="p-8 border border-white/10 rounded-2xl hover:bg-white/5 transition-all reveal">
-                    <h4 class="text-xl font-bold mb-2">Personal AI OS</h4>
-                    <p class="text-sm text-gray-500">Decision-making operating systems for the individual.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-10 glass-panel rounded-3xl hover:bg-white/5 transition-all reveal">
+                    <i data-lucide="layers" class="w-8 h-8 text-blue-500 mb-6"></i>
+                    <h4 class="text-xl font-bold mb-3 brand-font">Personal AI OS</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed">Decision-making operating systems for the sovereign individual.</p>
                 </div>
-                <div class="p-8 border border-white/10 rounded-2xl hover:bg-white/5 transition-all reveal">
-                    <h4 class="text-xl font-bold mb-2">Sovereign Identity</h4>
-                    <p class="text-sm text-gray-500">Decentralized identity (DID) and security protocols.</p>
+                <div class="p-10 glass-panel rounded-3xl hover:bg-white/5 transition-all reveal">
+                    <i data-lucide="fingerprint" class="w-8 h-8 text-blue-500 mb-6"></i>
+                    <h4 class="text-xl font-bold mb-3 brand-font">Sovereign Identity</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed">Next-generation decentralized identity (DID) and security protocols.</p>
                 </div>
-                <div class="p-8 border border-white/10 rounded-2xl hover:bg-white/5 transition-all reveal">
-                    <h4 class="text-xl font-bold mb-2">High-End AI Agent</h4>
-                    <p class="text-sm text-gray-500">Premium proxy services for elite business performance.</p>
+                <div class="p-10 glass-panel rounded-3xl hover:bg-white/5 transition-all reveal">
+                    <i data-lucide="zap" class="w-8 h-8 text-blue-500 mb-6"></i>
+                    <h4 class="text-xl font-bold mb-3 brand-font">Elite AI Agents</h4>
+                    <p class="text-sm text-slate-500 leading-relaxed">Premium proxy services for high-performance business and lifestyle.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 섹션 4: 도메인 데이터 지표 -->
-    <section class="py-32 px-6 max-w-4xl mx-auto text-center">
+    <!-- Section 4: Metrics -->
+    <section class="py-32 px-6 max-w-5xl mx-auto text-center">
         <div class="reveal">
-            <h2 class="text-3xl font-bold mb-16 uppercase tracking-widest text-gray-500">Domain Metrics</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-12">
-                <div>
-                    <div class="text-4xl font-bold mb-2">AI</div>
-                    <div class="text-xs text-gray-500 uppercase">Core Industry</div>
+            <h2 class="text-sm font-bold mb-16 uppercase tracking-[0.3em] text-blue-500">Asset Specifications</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="p-8 glass-panel rounded-3xl">
+                    <div class="text-3xl md:text-4xl font-bold mb-2 brand-font">AI</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">Industry</div>
                 </div>
-                <div>
-                    <div class="text-4xl font-bold mb-2">.com</div>
-                    <div class="text-xs text-gray-500 uppercase">Extension</div>
+                <div class="p-8 glass-panel rounded-3xl">
+                    <div class="text-3xl md:text-4xl font-bold mb-2 brand-font">.com</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">Extension</div>
                 </div>
-                <div>
-                    <div class="text-4xl font-bold mb-2">Premium</div>
-                    <div class="text-xs text-gray-500 uppercase">Tier</div>
+                <div class="p-8 glass-panel rounded-3xl">
+                    <div class="text-3xl md:text-4xl font-bold mb-2 brand-font">High</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">Branding</div>
                 </div>
-                <div>
-                    <div class="text-4xl font-bold mb-2">High</div>
-                    <div class="text-xs text-gray-500 uppercase">Memorability</div>
+                <div class="p-8 glass-panel rounded-3xl">
+                    <div class="text-3xl md:text-4xl font-bold mb-2 brand-font text-blue-500">Elite</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">Tier</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 섹션 5: 문의 폼 -->
-    <section id="inquiry" class="py-32 px-6 max-w-3xl mx-auto">
-        <div class="glass-effect p-10 md:p-16 rounded-[40px] reveal">
+    <!-- Section 5: Inquiry Form -->
+    <section id="inquiry" class="py-32 px-6 max-w-3xl mx-auto relative z-10">
+        <div class="glass-panel p-10 md:p-16 rounded-[3rem] reveal border-blue-500/20 bg-slate-900/50 shadow-[0_0_50px_rgba(37,99,235,0.05)]">
             <div class="text-center mb-12">
-                <h2 class="text-4xl font-bold mb-4">Acquisition Inquiry</h2>
-                <p class="text-gray-400">Direct transfer or secured escrow available.</p>
+                <h2 class="text-4xl font-bold mb-4 brand-font">Acquisition Inquiry</h2>
+                <p class="text-slate-400">Direct transfer or secured escrow available.</p>
             </div>
 
-            <!-- Formspree ID 적용 완료 -->
             <form id="contactForm" action="https://formspree.io/f/xnjljpdz" method="POST" class="space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-2 ml-1">Full Name</label>
-                        <input type="text" name="name" required class="w-full px-6 py-4 rounded-xl text-white" placeholder="Name">
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-2 ml-1">Full Name</label>
+                        <input type="text" name="name" required class="w-full px-6 py-4 rounded-2xl text-white" placeholder="Name">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-2 ml-1">Company / Organization</label>
-                        <input type="text" name="company" class="w-full px-6 py-4 rounded-xl text-white" placeholder="Company">
+                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-2 ml-1">Company / VC</label>
+                        <input type="text" name="company" class="w-full px-6 py-4 rounded-2xl text-white" placeholder="Company">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-2 ml-1">Email Address</label>
-                    <input type="email" name="email" required class="w-full px-6 py-4 rounded-xl text-white" placeholder="email@example.com">
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-2 ml-1">Email Address</label>
+                    <input type="email" name="email" required class="w-full px-6 py-4 rounded-2xl text-white" placeholder="email@example.com">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-2 ml-1">Proposed Acquisition Price (USD)</label>
-                    <input type="number" name="offer" required class="w-full px-6 py-4 rounded-xl text-white" placeholder="Amount">
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-2 ml-1">Proposed Acquisition Price (USD)</label>
+                    <div class="relative">
+                        <span class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+                        <input type="number" name="offer" required class="w-full pl-12 pr-6 py-4 rounded-2xl text-white" placeholder="Amount">
+                    </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-2 ml-1">Additional Comments</label>
-                    <textarea name="message" class="w-full px-6 py-4 rounded-xl text-white h-32" placeholder="Message"></textarea>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase mb-2 ml-1">Additional Comments</label>
+                    <textarea name="message" class="w-full px-6 py-4 rounded-2xl text-white h-32 resize-none" placeholder="Message"></textarea>
                 </div>
-                <button type="submit" id="submitBtn" class="w-full py-5 bg-white text-black font-bold rounded-xl hover:bg-gray-200 transition-all flex items-center justify-center gap-2">
+                <button type="submit" id="submitBtn" class="w-full py-5 bg-white text-black font-bold rounded-2xl hover:bg-blue-50 transition-all flex items-center justify-center gap-3 mt-4 text-lg">
                     Submit Acquisition Inquiry
-                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    <i data-lucide="send" class="w-5 h-5"></i>
                 </button>
             </form>
 
-            <!-- 성공 메시지 박스 -->
-            <div id="successMessage" class="hidden text-center mt-8 p-6 border border-blue-500/30 bg-blue-500/10 rounded-2xl">
-                <p class="text-blue-400 font-semibold text-lg mb-2">Inquiry Submitted</p>
-                <p class="text-blue-300/70 text-sm">Your acquisition proposal has been securely logged. Our representative will contact you within 24 hours.</p>
+            <div id="successMessage" class="hidden text-center mt-8 p-10 border border-blue-500/30 bg-blue-500/10 rounded-3xl">
+                <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6 text-blue-400">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <p class="text-blue-400 font-bold text-2xl mb-2 brand-font">Inquiry Submitted</p>
+                <p class="text-blue-300/70 text-sm leading-relaxed">Your acquisition proposal has been securely logged. <br>Our representative will contact you within 24 hours.</p>
             </div>
         </div>
     </section>
 
-    <!-- 푸터 -->
-    <footer class="py-20 px-6 text-center border-t border-white/5">
-        <p class="text-gray-600 text-sm">© 2024 SovereignEgo. All rights reserved. Strategic Digital Asset Portfolio.</p>
+    <!-- Footer -->
+    <footer class="py-20 px-6 text-center border-t border-white/5 relative z-10">
+        <div class="flex justify-center items-center gap-2 text-xl font-bold brand-font mb-6 opacity-40">
+            <i data-lucide="shield" class="w-5 h-5 text-blue-500"></i>
+            Sovereign<span class="text-blue-500">Ego</span>
+        </div>
+        <p class="text-slate-600 text-sm">© 2024 SovereignEgo. All rights reserved. <br>A Strategic Digital Asset Portfolio.</p>
     </footer>
 
     <script>
-        // 아이콘 초기화
         lucide.createIcons();
 
-        // 스크롤 리빌 애니메이션
         const observerOptions = { threshold: 0.1 };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -250,17 +331,15 @@
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // AJAX 폼 제출 처리 (페이지 리다이렉트 방지)
         const form = document.getElementById('contactForm');
         const success = document.getElementById('successMessage');
         const submitBtn = document.getElementById('submitBtn');
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            
-            // 버튼 상태 변경
             submitBtn.disabled = true;
-            submitBtn.innerHTML = 'Processing...';
+            submitBtn.innerHTML = '<i data-lucide="loader" class="w-5 h-5 animate-spin"></i> Processing...';
+            lucide.createIcons();
 
             const data = new FormData(form);
             try {
@@ -279,16 +358,20 @@
                     });
                 } else {
                     const errorData = await response.json();
-                    alert('Error: ' + (errorData.errors?.[0]?.message || 'Something went wrong. Please try again.'));
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = 'Submit Acquisition Inquiry';
+                    alert('Error: ' + (errorData.errors?.[0]?.message || 'Something went wrong.'));
+                    resetButton();
                 }
             } catch (error) {
-                alert('Network error. Please check your connection and try again.');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = 'Submit Acquisition Inquiry';
+                alert('Network error. Please try again.');
+                resetButton();
             }
         });
+
+        function resetButton() {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Submit Acquisition Inquiry <i data-lucide="send" class="w-5 h-5"></i>';
+            lucide.createIcons();
+        }
     </script>
 </body>
 </html>
